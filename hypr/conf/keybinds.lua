@@ -48,6 +48,10 @@ hl.bind(mainMod .. " + F", hl.dsp.window.center())
 -- Switch focus from current to previously focused window
 hl.bind(mainMod .. " + TAB", hl.dsp.focus({ last = true }))
 
+-- Switch focus from current to previously focused workspace
+hl.bind("ALT + TAB", hl.dsp.focus({ workspace = "previous" }))
+
+
 -- Cycle through active workspace's windows
 hl.bind(mainMod .. " + SHIFT + TAB", hl.dsp.window.cycle_next())
 hl.bind(mainMod .. " + SHIFT + TAB", hl.dsp.window.bring_to_top())
@@ -118,6 +122,10 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:S" 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+
+-- Scroll through existing workspaces with mainMod + U I
+hl.bind(mainMod .. " + I", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + U", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging (bindm -> mouse = true)
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
