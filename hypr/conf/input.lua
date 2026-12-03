@@ -5,8 +5,10 @@
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#input
 hl.config({
 	input = {
-		kb_layout = "br",
-		kb_variant = "thinkpad",
+		-- kb_layout = "br",
+		-- kb_variant = "thinkpad",
+		kb_layout = "us",
+		kb_variant = "altgr-intl",
 		kb_model = "",
 		kb_options = "",
 		kb_rules = "",
@@ -37,7 +39,7 @@ hl.gesture({
 -- Example per-device config
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
-	name = "epic-mouse-v1",
+	name = "tpps/2-elan-trackpoint",
 	sensitivity = -0.5,
 })
 

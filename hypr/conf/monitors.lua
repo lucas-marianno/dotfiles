@@ -9,7 +9,7 @@
 
 hl.monitor({
 	output = LEFT_MONITOR,
-	mode = "1920x1080@60",
+	mode = "1920x1200@60",
 	position = "auto-left",
 	scale = "1",
 })
