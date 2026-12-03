@@ -35,10 +35,10 @@
 (deflayer base
   _    _    _    _    _    _    _    _    _    _    _    _    _          _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
-  @num @qsc _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
-  @vim @mea @als @ctd @sff _    _    @sfj @ctk @all @me; _    _                         _    _    _
+  _    @qsc _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
+  @cps @mea @als @ctd @sff _    _    @sfj @ctk @all @me; _    _                         _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _               _         _    _    _    _
-  _    _    _              @svm                _    _    _    _          _    _    _    _    _
+  _    _    _              @s_nav                _    _    _    _          _    _    _    _    _
 )
 
 (defalias 
@@ -59,40 +59,25 @@
   sff (tap-hold-next-release 200 f lsft)
   sfj (tap-hold-next-release 200 j rsft)
   ctk (tap-hold-next-release 200 k rctl)
-  all (tap-hold-next-release 200 l ralt)
+  all (tap-hold-next-release 200 l lalt)
   me; (tap-hold-next-release 200 ; rmet)
 
   qsc (tap-hold-next-release 200 q esc)
 
   ;; space / vim 
-  svm (multi-tap 150 (tap-next spc (layer-toggle vim_nav)) (tap-macro spc spc))
+  s_nav (multi-tap 150 (tap-next spc (layer-toggle nav)) (tap-macro spc spc))
 
 )
 
 (defalias 
-  ;; double-tap = caps | hold = vim layer | tap = nothing
-  vim (multi-tap
-    200 (layer-toggle vim_nav)
-    caps
-  )
+  ;; tap -> ralt | double-tap caps
+  cps (multi-tap 200 ralt caps)
 )
-(deflayer vim_nav
+(deflayer nav
   _    _    _    _    _    _    _    _    _    _    _    _    _          _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
   _    _    _    _    _    _    home pgdn pgup end  _    _    _    _     _    _    _    _    _    _    _
   _    lmet lalt lctl lsft _    left down up   rght _    _    _                         _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _               _         _    _    _    _
-  _    _    _              _                   _    _    _    _          _    _    _    _    _
-)
-
-(defalias
-  num (tap-hold 200 tab (layer-toggle numpad))
-)
-(deflayer numpad
-  _    _    _    _    _    _    _    _    _    _    _    _    _          _    _    _
-  _    f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12  _     _    _    _    _    _    _    _
-  _    _    _    _    _    _    _    kp7  kp8  kp9  _    _    _    _     _    _    _    _    _    _    _
-  _    _    _    _    _    _    _    kp4  kp5  kp6  _    _    _                         _    _    _
-  _    _    _    _    _    _    _    kp0  kp1  kp2  kp3  _    _               _         _    _    _    _
   _    _    _              _                   _    _    _    _          _    _    _    _    _
 )
