@@ -5,10 +5,8 @@
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#input
 hl.config({
 	input = {
-		-- kb_layout = "br",
-		-- kb_variant = "thinkpad",
-		kb_layout = "us",
-		kb_variant = "altgr-intl",
+		kb_layout = "us", -- "br"
+		kb_variant = "intl", -- "altgr-intl" | "thinkpad"
 		kb_model = "",
 		kb_options = "",
 		kb_rules = "",

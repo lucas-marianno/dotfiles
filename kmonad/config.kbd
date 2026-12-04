@@ -38,21 +38,30 @@
   _    @qsc _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
   @cps @mea @als @ctd @sff _    _    @sfj @ctk @all @me; _    _                         _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _               _         _    _    _    _
-  _    _    _              @s_nav                _    _    _    _          _    _    _    _    _
+  _    _    _              @s_nav              _    _    _    _          _    _    _    _    _
+)
+
+(defalias
+  ;; tap -> ralt | double-tap caps
+  cps (multi-tap 200 (layer-add caps_word) caps)
+
+  xcw (layer-rem caps_word)
+  x_spc (tap-macro @xcw spc)
+  x_esc (tap-macro @xcw esc)
+  x_tab (tap-macro @xcw tab)
+  x_ret (tap-macro @xcw ret)
+)
+(deflayer caps_word
+  @x_esc _  _    _    _    _    _    _    _    _    _    _    _          _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
+  @x_tab @Qsc W  E    R    T    Y    U    I    O    P    _    _    _     _    _    _    _    _    _    _
+  @xcw @meA @alS @ctD @sfF G    H    @sfJ @ctK @alL @me: _    @x_ret                    _    _    _
+  _    _    Z    X    C    V    B    N    M    _    _    _    _               _         _    _    _    _
+  _    _    _             @x_spc               _    _    _    _          _    _    _    _    _
 )
 
 (defalias 
-  ;; home row mods -> single tap = KEY | double tap = KEY KEY | hold = MOD |  tap then hold = KEY
-
-  ;; mea (multi-tap 150 (tap-next a lmet) (tap-macro a a))
-  ;; als (multi-tap 150 (tap-next s lalt) (tap-macro s s))
-  ;; ctd (multi-tap 150 (tap-next d lctl) (tap-macro d d))
-  ;; sff (multi-tap 150 (tap-next f lsft) (tap-macro f f))
-  ;; sfj (multi-tap 150 (tap-next j lsft) (tap-macro j j))
-  ;; ctk (multi-tap 150 (tap-next k lctl) (tap-macro k k))
-  ;; all (multi-tap 150 (tap-next l lalt) (tap-macro l l))
-  ;; me; (multi-tap 150 (tap-next ; lmet) (tap-macro ; ;))
-
+  ;; base layer home-row mods
   mea (tap-hold-next-release 200 a lmet)
   als (tap-hold-next-release 200 s lalt)
   ctd (tap-hold-next-release 200 d lctl)
@@ -64,15 +73,22 @@
 
   qsc (tap-hold-next-release 200 q esc)
 
+  ;; caps_word layer home-row mods
+  meA (tap-hold-next-release 200 A lmet)
+  alS (tap-hold-next-release 200 S lalt)
+  ctD (tap-hold-next-release 200 D lctl)
+  sfF (tap-hold-next-release 200 F lsft)
+  sfJ (tap-hold-next-release 200 J rsft)
+  ctK (tap-hold-next-release 200 K rctl)
+  alL (tap-hold-next-release 200 L lalt)
+  me: (tap-hold-next-release 200 ; rmet)
+
+  Qsc (tap-hold-next-release 200 Q @x_esc)
+
   ;; space / vim 
   s_nav (multi-tap 150 (tap-next spc (layer-toggle nav)) (tap-macro spc spc))
-
 )
 
-(defalias 
-  ;; tap -> ralt | double-tap caps
-  cps (multi-tap 200 ralt caps)
-)
 (deflayer nav
   _    _    _    _    _    _    _    _    _    _    _    _    _          _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
