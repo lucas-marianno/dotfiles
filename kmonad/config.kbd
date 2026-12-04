@@ -22,7 +22,6 @@
   implicit-around around
 )
 
-
 (defsrc
   esc  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12        ssrq slck pause
   grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc  ins  home pgup  nlck kp/  kp*  kp-
@@ -35,9 +34,9 @@
 (deflayer base
   _    _    _    _    _    _    _    _    _    _    _    _    _          _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
-  _    @qsc _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
+  @tnm @qsc _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
   @cps @mea @als @ctd @sff _    _    @sfj @ctk @all @me; _    _                         _    _    _
-  _    _    _    _    _    _    _    _    _    _    _    _    _               _         _    _    _    _
+  _    _    _    _   @cdil _    _    _    _    _    _    _    _               _         _    _    _    _
   _    _    _              @s_nav              _    _    _    _          _    _    _    _    _
 )
 
@@ -48,7 +47,7 @@
   xcw (layer-rem caps_word)
   x_spc (tap-macro @xcw spc)
   x_esc (tap-macro @xcw esc)
-  x_tab (tap-macro @xcw tab)
+  x_tab (tap-macro @xcw @tnm)
   x_ret (tap-macro @xcw ret)
 )
 (deflayer caps_word
@@ -78,15 +77,17 @@
   alS (tap-hold-next-release 200 S lalt)
   ctD (tap-hold-next-release 200 D lctl)
   sfF (tap-hold-next-release 200 F lsft)
-  sfJ (tap-hold-next-release 200 J rsft)
-  ctK (tap-hold-next-release 200 K rctl)
+  sfJ (tap-hold-next-release 200 J lsft)
+  ctK (tap-hold-next-release 200 K lctl)
   alL (tap-hold-next-release 200 L lalt)
   me: (tap-hold-next-release 200 ; rmet)
 
   Qsc (tap-hold-next-release 200 Q @x_esc)
 
   ;; space / vim 
-  s_nav (multi-tap 150 (tap-next spc (layer-toggle nav)) (tap-macro spc spc))
+  s_nav (tap-hold-next-release 200 spc (layer-toggle nav))
+  cdil (tap-hold-next-release 200 c RA-,)
+  tnm (tap-hold-next-release 200 tab @num)
 )
 
 (deflayer nav
@@ -96,4 +97,20 @@
   _    lmet lalt lctl lsft _    left down up   rght _    _    _                         _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _               _         _    _    _    _
   _    _    _              _                   _    _    _    _          _    _    _    _    _
+)
+
+(defalias
+ num (tap-hold-next-release
+  200 
+  (layer-next num_layer) 
+  (layer-toggle num_layer)
+ )
+)
+(deflayer num_layer
+  _    _    _    _    _    _    _    _    _    _    _    _    _          _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
+  _    _    _    _    _    _    =    7    8    9    _    _    _    _     _    _    _    _    _    _    _
+  _    _    _    _    _    _    -    4    5    6    _    _    _                         _    _    _
+  _    _    _    _    _    _    _    _    1    2    3    _    _               _         _    _    _    _
+  _    _    _              _                   0    _    _    _          _    _    _    _    _
 )
