@@ -54,16 +54,6 @@ hl.window_rule({
 	workspace = "2",
 })
 
-hl.window_rule({
-	name = "chromium-floating",
-	match = { class = "chromium-browser" },
-
-	workspace = "special:S",
-	-- float = true,
-	-- center = true,
-	--	size = { "monitor_w*0.5", "monitor_h*0.8" },
-})
-
 -------------------
 -- DOWNLOAD POPUPS
 -------------------
