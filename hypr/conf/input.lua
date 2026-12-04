@@ -37,9 +37,10 @@ hl.gesture({
 })
 
 -- Example per-device config
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
+-- See https://wiki.hypr.land/configuring/core/devices/
 hl.device({
 	name = "tpps/2-elan-trackpoint",
+  natural_scroll = true,
 	sensitivity = -0.5,
 })
 
