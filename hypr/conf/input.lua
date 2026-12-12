@@ -3,17 +3,26 @@
 ---------------
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#input
+hl.device({
+	name = "my-kmonad-output", -- "at-translated-set-2-keyboard",
+	kb_layout = "us", -- "us"
+	kb_variant = "altgr-intl", -- "thinkpad" | "intl" | "altgr-intl"
+	kb_model = "",
+	kb_options = "",
+	kb_rules = "",
+	numlock_by_default = true,
+})
+
+hl.device({
+	name = "squalius-cephalus-silakka54-keyboard",
+	kb_layout = "br",
+	kb_variant = "abnt2",
+})
+
 hl.config({
 	input = {
-		kb_layout = "us", -- "br"
-		kb_variant = "intl", -- "altgr-intl" | "thinkpad"
-		kb_model = "",
-		kb_options = "",
-		kb_rules = "",
-		numlock_by_default = true,
 
 		follow_mouse = 1,
-
 		sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
 		touchpad = {
@@ -38,7 +47,7 @@ hl.gesture({
 -- See https://wiki.hypr.land/configuring/core/devices/
 hl.device({
 	name = "tpps/2-elan-trackpoint",
-  natural_scroll = true,
+	natural_scroll = true,
 	sensitivity = -0.5,
 })
 
