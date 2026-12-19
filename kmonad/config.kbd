@@ -45,13 +45,12 @@
   qsc (tap-hold-next-release 200 q esc)
   cps (tap-hold-next-release 200 (layer-add caps_word) caps)
 
-  tnm (tap-hold-next-release 200 tab @num)
   snv (tap-hold-next-release 200 spc (layer-toggle nav))
 )
 (deflayer base
   _    _    _    _    _    _    _    _    _    _    _    _    _          _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
-  @tnm @qsc _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
+  _    @qsc _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
   @cps @mea @als @ctd @sff _    _    @sfj @ctk @all @me; _    _                         _    _    _
   _    _    _    _    _    _    _    _    _    _    _    _    _               _         _    _    _    _
   _    _    _               @snv               _    _    _    _          _    _    _    _    _
@@ -73,7 +72,7 @@
   xcw (layer-rem caps_word)
   x_spc (tap-macro @xcw spc)
   x_esc (tap-macro @xcw esc)
-  x_tab (tap-macro @xcw @tnm)
+  x_tab (tap-macro @xcw tab)
   x_ret (tap-macro @xcw ret)
 )
 (deflayer caps_word
@@ -92,21 +91,4 @@
   _    lmet lalt lctl lsft _    left down up   rght RA-, _    _                         _    _    _
   _    _    _    _    _    _    _    home pgdn pgup end  _    _               _         _    _    _    _
   _    _    _              _                   _    _    _    _          _    _    _    _    _
-)
-
-(defalias
- ;; tap: OSL | hold: MO
- num (tap-hold-next-release
-  200 
-  (layer-next num_layer) 
-  (layer-toggle num_layer)
- )
-)
-(deflayer num_layer
-  _    _    _    _    _    _    _    _    _    _    _    _    _          _    _    _
-  _    _    _    _    _    _    _    _    _    _    _    _    _    _     _    _    _    _    _    _    _
-  _    _    _    _    _    _    =    7    8    9    _    _    _    _     _    _    _    _    _    _    _
-  _    _    _    _    _    _    -    4    5    6    _    _    _                         _    _    _
-  _    _    _    _    _    _    _    _    1    2    3    _    _               _         _    _    _    _
-  _    _    _              _                   0    _    _    _          _    _    _    _    _
 )
