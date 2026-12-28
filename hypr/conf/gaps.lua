@@ -1,5 +1,5 @@
 local gaps_in <const> = 5
-local gaps_out <const> = { top = 10, left = 10, right = 10, bottom = 10 }
+local gaps_out <const> = 10 --{ top = 10, left = 10, right = 10, bottom = 10 }
 local gaps_in_special <const> = 15
 local gaps_out_special <const> = 40
 
@@ -46,7 +46,7 @@ function EnableGaps(boolean)
 		EnableSmartGaps(true)
 	end
 
-	hl.exec_cmd("notify-send 'Gaps " .. (GAPS_ENABLED and "enabled" or "disabled") .. "'")
+	-- hl.exec_cmd("notify-send 'Gaps " .. (GAPS_ENABLED and "enabled" or "disabled") .. "'")
 end
 
 function EnableSmartGaps(boolean)
@@ -64,7 +64,7 @@ function EnableSmartGaps(boolean)
 		hl.window_rule({ match = { float = false, workspace = "f[1]s[false]" }, border_size = 0 })
 		hl.window_rule({ match = { float = false, workspace = "f[1]s[false]" }, rounding = 0 })
 
-		hl.exec_cmd("notify-send 'Smart gaps enabled'")
+    hl.exec_cmd("sh $HOME/Scripts/toggle_ashell_appearance.sh 0")
 	else
 		hl.workspace_rule({ workspace = "w[tv1]s[false]", gaps_out = gaps_out, gaps_in = gaps_in })
 		hl.workspace_rule({ workspace = "f[1]s[false]", gaps_out = gaps_out, gaps_in = gaps_in })
@@ -73,6 +73,6 @@ function EnableSmartGaps(boolean)
 		hl.window_rule({ match = { float = false, workspace = "f[1]s[false]" }, border_size = border_size })
 		hl.window_rule({ match = { float = false, workspace = "f[1]s[false]" }, rounding = rounding })
 
-		hl.exec_cmd("notify-send 'Smart gaps disabled'")
+    hl.exec_cmd("sh $HOME/Scripts/toggle_ashell_appearance.sh 1")
 	end
 end

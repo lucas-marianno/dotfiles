@@ -8,7 +8,6 @@ layer = "Bottom" # "Overlay" | "Top" | "Bottom"
 
 enable_esc_key = true
 
-
 [logging]
 level = "warn"
 target = "stdout"
@@ -48,7 +47,7 @@ alert_threshold = 85
 warn_threshold = 60
 alert_threshold = 80
 sensor = "Cpu"
-unit = "Celsius"
+units = "Celsius"
 
 [tempo]
 clock_format = "%a %d %b %R"
@@ -86,15 +85,9 @@ indicators = [
   "Brightness",
 ]
 
-primary_color = "#7aa2f7"
-success_color = "#9ece6a"
-text_color = "#a9b1d6"
-workspace_colors = ["#7aa2f7", "#af8fff"]
-# special_workspace_colors = ["#7aa2f7", "#9ece6a"]
-special_workspace_colors = ["#FFC107", "#FFC107"]
-
 [appearance.bar]
-surface = "transparent" # solit | transparent
+# solid | transparent
+surface = "solid"
 
 [appearance.danger_color]
 base = "#f7768e"
